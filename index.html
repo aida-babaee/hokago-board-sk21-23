@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="短い空き時間で、高校生活のちょっとした相談を見つける掲示板。">
+  <title>放課後ボード</title>
+  <style>
+    :root{color-scheme:light;--paper:#f8f7f2;--ink:#183837;--muted:#4e6563;--green:#126655;--line:#d9e1d8;--white:#fff;--mint:#d8f2d7;--yellow:#ffe18a}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Yu Gothic",Meiryo,sans-serif;line-height:1.65}
+    button,input,select,textarea{font:inherit}button{cursor:pointer}a{color:inherit}h1,h2,h3,p{margin:0}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #be7300;outline-offset:3px}
+    .wrap{max-width:1090px;margin:auto;padding-inline:clamp(18px,5vw,60px)}.top{border-bottom:1px solid var(--line)}.nav{height:68px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:10px;font-weight:850;text-decoration:none;letter-spacing:.03em}.mark{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--green);color:white;font-size:15px}
+    .hero{margin-top:27px;padding:clamp(28px,6vw,68px);border-radius:28px;background:#123f38;color:#fff;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);align-items:center;gap:28px}.kicker{color:#c8edc5;font-size:.84rem;font-weight:750;letter-spacing:.12em}.hero h1{font-size:clamp(1.8rem,4.4vw,3.25rem);letter-spacing:-.04em;line-height:1.32;margin:9px 0 15px}.hero p:not(.kicker){color:#e3ede5;max-width:29em;font-size:.94rem}.ticket{background:var(--yellow);color:var(--ink);border-radius:17px;padding:22px 24px;max-width:245px;justify-self:end;width:100%;box-shadow:7px 7px 0 #276557}.ticket span,.ticket strong,.ticket small{display:block}.ticket span,.ticket small{font-weight:650}.ticket strong{font-size:clamp(2rem,5vw,3rem);line-height:1.25;margin-block:3px}
+    .board{padding-block:34px 24px}.board h2,.form h2{font-size:1.52rem;letter-spacing:-.035em}.sub{color:var(--muted);font-size:.9rem;margin-top:3px}.controls{display:flex;gap:12px 18px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-top:18px}.filters{display:flex;gap:7px;flex-wrap:wrap}.filter{border:1px solid var(--line);border-radius:100px;padding:6px 14px;background:var(--white);color:var(--ink);font-weight:690;font-size:.86rem}.filter[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}.quick{display:inline-flex;align-items:center;gap:7px;font-weight:670;font-size:.87rem}.quick input{width:17px;height:17px;accent-color:var(--green)}.count{color:var(--muted);font-size:.85rem;margin:13px 0 8px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.card{min-width:0;padding:18px;background:var(--white);border:1px solid var(--line);border-radius:16px;overflow-wrap:anywhere}.meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:11px}.tag,.duration{font-size:.77rem;font-weight:750}.tag{border-radius:7px;padding:2px 8px;background:#dff0e9;color:#174f46}.card[data-category="club"] .tag{background:#f9edd0;color:#654819}.card[data-category="life"] .tag{background:#ece9f7;color:#4f416e}.duration{color:var(--muted);white-space:nowrap}.card h3{font-size:1rem;line-height:1.45}.card p{font-size:.88rem;color:var(--muted);margin-top:7px;white-space:pre-line}.empty{margin-top:10px;padding:18px;border:1px dashed var(--line);border-radius:12px}.bottom{margin-bottom:30px;padding-top:15px;border-top:1px solid var(--line);color:var(--muted);font-size:.83rem}
+    .form{max-width:680px;margin:10px auto 32px;padding:22px;border:1px solid var(--line);border-radius:18px;background:#fff}.form label{display:block;font-weight:700;font-size:.9rem;margin-top:12px}.form input,.form select,.form textarea{width:100%;padding:7px 10px;border:1px solid #9aada7;border-radius:8px;color:var(--ink);background:#fff}.form textarea{min-height:86px;resize:vertical}.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.action{display:inline-block;padding:7px 14px;background:var(--green);color:white;border:1px solid var(--green);border-radius:9px;text-decoration:none;font-weight:700;font-size:.9rem}.form button{margin-top:10px}.status{margin-top:8px;color:#913c26;font-size:.9rem}[hidden]{display:none!important}
+    @media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:1fr}.ticket{justify-self:start;max-width:none;padding:13px 17px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}.ticket strong{font-size:1.35rem;margin:0}}@media(max-width:510px){.grid{grid-template-columns:1fr}.nav{height:58px}.hero{margin-top:16px;border-radius:21px;gap:18px}.board{padding-top:24px}.fields{grid-template-columns:1fr;gap:0}}
+  </style>
+</head>
+<body data-mode="static">
+  <header class="top"><nav class="wrap nav" aria-label="サイトメニュー">
+    <a class="brand" href="#top"><span class="mark" aria-hidden="true">放</span>放課後ボード</a>
+    <a id="write-link" class="action" href="#write" hidden>投稿する</a>
+  </nav></header>
+  <main class="wrap" id="top">
+    <section class="hero" aria-labelledby="headline">
+      <div><p class="kicker">高校生のための助け合い掲示板</p><h1 id="headline">放課後のすきま時間で、<br>助け合おう。</h1><p>勉強、部活、学校生活の小さな相談。次の予定までの空き時間で手伝えることを見つけよう。</p></div>
+      <div class="ticket"><span>下校まであと少し？</span><strong>10 分</strong><small>短い相談を見つけよう</small></div>
+    </section>
+    <section class="board" aria-labelledby="board-title">
+      <h2 id="board-title">みんなの相談</h2>
+      <p class="sub">カードの分数は、手伝う人に必要な時間の目安です。</p>
+      <div class="controls">
+        <div class="filters" role="group" aria-label="カテゴリ">
+          <button class="filter" type="button" data-filter="all" aria-pressed="true">すべて</button>
+          <button class="filter" type="button" data-filter="study" aria-pressed="false">勉強</button>
+          <button class="filter" type="button" data-filter="club" aria-pressed="false">部活</button>
+          <button class="filter" type="button" data-filter="life" aria-pressed="false">学校生活</button>
+        </div>
+        <label class="quick"><input type="checkbox" id="quick">10分以内で手伝える投稿だけ</label>
+      </div>
+      <p class="count" id="count" aria-live="polite">6件</p>
+      <div class="grid" id="posts">
+        <article class="card sample" data-category="study" data-minutes="10"><div class="meta"><span class="tag">勉強</span><span class="duration">約10分</span></div><h3>二次関数の頂点、一緒に確認したい</h3><p>平方完成の途中で符号を間違えます。例題を1問だけ見てもらえると助かります。</p></article>
+        <article class="card sample" data-category="club" data-minutes="5"><div class="meta"><span class="tag">部活</span><span class="duration">約5分</span></div><h3>写真部の展示タイトルを選びたい</h3><p>「帰り道」と「夕方の色」のどちらが写真展のテーマに合うか、意見がほしいです。</p></article>
+        <article class="card sample" data-category="life" data-minutes="15"><div class="meta"><span class="tag">学校生活</span><span class="duration">約15分</span></div><h3>文化祭の受付を分かりやすくしたい</h3><p>教室の入口で混雑しないよう、短い案内文と列の作り方を考えています。</p></article>
+        <article class="card sample" data-category="study" data-minutes="5"><div class="meta"><span class="tag">勉強</span><span class="duration">約5分</span></div><h3>英語の発表、最初の2文を聞いてほしい</h3><p>聞き取りやすいスピードか確認したいです。発表の導入だけ練習します。</p></article>
+        <article class="card sample" data-category="club" data-minutes="30"><div class="meta"><span class="tag">部活</span><span class="duration">約30分</span></div><h3>新入部員向けの練習メニューを考えたい</h3><p>バドミントン初心者でも楽しめるよう、最初の練習の順番を一緒に考えたいです。</p></article>
+        <article class="card sample" data-category="life" data-minutes="15"><div class="meta"><span class="tag">学校生活</span><span class="duration">約15分</span></div><h3>雨の日の昼休み、教室で何をする？</h3><p>少人数でも楽しめて、後片付けが簡単な遊びのアイデアを集めています。</p></article>
+      </div>
+      <p id="empty" class="empty" hidden>条件に合う投稿がありません。カテゴリや時間の条件を変えてみてください。</p>
+    </section>
+    <section class="form" id="write" aria-labelledby="write-title" hidden>
+      <h2 id="write-title">相談を書く</h2><p class="sub" id="write-note">本名、学校名、連絡先は書かないでください。</p>
+      <form id="post-form" aria-describedby="write-note">
+        <div class="fields"><div><label for="category">カテゴリ</label><select id="category" name="category" required><option value="study">勉強</option><option value="club">部活</option><option value="life">学校生活</option></select></div>
+        <div><label for="minutes">手伝いに必要な時間</label><select id="minutes" name="minutes" required><option value="5">5分</option><option value="10">10分</option><option value="15">15分</option><option value="30">30分</option></select></div></div>
+        <label for="title">タイトル（40文字まで）</label><input id="title" name="title" maxlength="40" required>
+        <label for="body">相談内容（240文字まで）</label><textarea id="body" name="body" maxlength="240" required></textarea>
+        <button class="action" type="submit">相談を投稿する</button><p class="status" id="status" role="status"></p>
+      </form>
+    </section>
+    <footer class="bottom">放課後ボード ・ サンプルの相談は架空です。投稿に本名、学校名、連絡先を含めないでください。</footer>
+  </main>
+  <script>
+    const filters = document.querySelectorAll('.filter');
+    const quick = document.querySelector('#quick');
+    const posts = document.querySelector('#posts');
+    const count = document.querySelector('#count');
+    const empty = document.querySelector('#empty');
+    const labels = {study:'勉強', club:'部活', life:'学校生活'};
+    let category = 'all';
+
+    function filterPosts() {
+      let visible = 0;
+      for (const card of posts.children) {
+        card.hidden = (category !== 'all' && card.dataset.category !== category)
+          || (quick.checked && Number(card.dataset.minutes) > 10);
+        if (!card.hidden) visible += 1;
+      }
+      count.textContent = `${visible}件`;
+      empty.hidden = visible !== 0;
+    }
+
+    function selectCategory(value) {
+      category = value;
+      for (const button of filters) button.setAttribute('aria-pressed', String(button.dataset.filter === value));
+      filterPosts();
+    }
+
+    for (const button of filters) button.addEventListener('click', () => selectCategory(button.dataset.filter));
+    quick.addEventListener('change', filterPosts);
+
+    function element(tag, text, className) {
+      const node = document.createElement(tag);
+      node.textContent = text;
+      if (className) node.className = className;
+      return node;
+    }
+
+    function postCard(post) {
+      const card = element('article', '', 'card');
+      card.dataset.category = post.category;
+      card.dataset.minutes = post.minutes;
+      const meta = element('div', '', 'meta');
+      meta.append(element('span', labels[post.category], 'tag'), element('span', `約${post.minutes}分`, 'duration'));
+      card.append(meta, element('h3', post.title), element('p', post.body));
+      return card;
+    }
+
+    async function loadPosts() {
+      const response = await fetch('/api/posts', {cache:'no-store'});
+      if (!response.ok) throw new Error('投稿を読み込めませんでした。');
+      const data = await response.json();
+      for (const card of posts.querySelectorAll('.card:not(.sample)')) card.remove();
+      posts.prepend(...data.map(postCard));
+      filterPosts();
+    }
+
+    if (document.body.dataset.mode === 'flask') {
+      const form = document.querySelector('#post-form');
+      const status = document.querySelector('#status');
+      const submit = form.querySelector('button');
+      document.querySelector('#write-link').hidden = false;
+      document.querySelector('#write').hidden = false;
+      submit.disabled = true;
+      loadPosts().catch(error => {status.textContent = error.message;}).finally(() => {submit.disabled = false;});
+      form.addEventListener('submit', async event => {
+        event.preventDefault();
+        submit.disabled = true;
+        status.textContent = '投稿しています…';
+        try {
+          const payload = Object.fromEntries(new FormData(form));
+          const response = await fetch('/api/posts', {
+            method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload)
+          });
+          const result = await response.json();
+          if (!response.ok) throw new Error(result.error || '投稿できませんでした。');
+          posts.prepend(postCard(result));
+          quick.checked = false;
+          selectCategory('all');
+          form.reset();
+          status.textContent = '投稿しました。掲示板の先頭に表示されています。';
+        } catch (error) {
+          status.textContent = error.message;
+        } finally {
+          submit.disabled = false;
+        }
+      });
+    }
+  </script>
+</body>
+</html>
